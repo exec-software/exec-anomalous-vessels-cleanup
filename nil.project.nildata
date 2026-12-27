@@ -1,0 +1,10 @@
+nildata 1
+object
+  schema is "nil.project.v1"
+  name is "cleanup"
+  entry is "code/main.ny"
+  includePaths is an array
+    item is "code"
+  end array
+  outputDirectory is ".execute/djinn-void/build"
+end object

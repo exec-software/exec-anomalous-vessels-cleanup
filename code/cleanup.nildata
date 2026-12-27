@@ -1,0 +1,54 @@
+nildata 1
+object
+  schema is "anomalous.application.preview1"
+  id is "org.anomalous.cleanup"
+  title is "Storage Cleanup"
+  by is "Execute Software"
+  version is "v1-rc.1"
+  description is "Review reclaimable storage and apply a selected cleanup."
+  modules is an array
+    item is an object
+      id is "org.anomalous.cleanup.storage"
+      discovery is an object
+        title is "Storage Cleanup"
+        description is "Preview space savings or apply a reviewed cleanup."
+        keywords is an array
+          item is "free space"
+          item is "disk"
+          item is "trash"
+          item is "cache"
+        end array
+      end object
+      verbs is an array
+        item is an object
+          id is "preview"
+          description is "Estimate reclaimable space without changing files."
+          requires is an array
+            item is "cleanup.storage.preview"
+          end array
+          takes is an object
+            include_trash is an object
+              type is "boolean"
+              description is "Include the current user's trash only on explicit request."
+            end object
+          end object
+          gives is "string"
+        end object
+        item is an object
+          id is "apply"
+          description is "Apply one approved preview while the user is present."
+          requires is an array
+            item is "cleanup.storage.apply"
+          end array
+          takes is an object
+            ticket is an object
+              type is "string"
+              description is "The provider's reference to the exact reviewed preview."
+            end object
+          end object
+          gives is "string"
+        end object
+      end array
+    end object
+  end array
+end object
