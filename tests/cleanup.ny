@@ -158,6 +158,8 @@ fn main() -> i32
   let dir = arg(1)
   let lock = acquire_file_lock(dir + "/settings.lock", mode == "seed").unwrap()
   let panel = cleanup_new()
+  cleanup_attach(panel, dir + "/", lock)
+  if panel.available or panel.message != "Open a saved profile" then panic("trailing slash") end if
   cleanup_attach(panel, dir, lock)
   if not panel.available then panic(panel.message) end if
   if mode == "seed" then seed(panel)

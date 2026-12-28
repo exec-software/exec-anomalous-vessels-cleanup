@@ -162,7 +162,7 @@ pub fn cleanup_attach(panel: cleanup_panel, directory: text, lock_id: i64)
   panel.cadence = 0
   panel.due = 0
   panel.digest = ""
-  panel.available = is_absolute(directory) and not ends_with(directory, "/")
+  panel.available = is_absolute(directory) and not nil::std::text::ends_with(directory, "/")
   if not panel.available then
     panel.message = "Open a saved profile"
     return

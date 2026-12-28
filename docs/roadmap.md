@@ -26,3 +26,7 @@ The hosted suite constructs the header in a growable byte array. In the
 first tested SDK, appending to the value returned by `to_bytes` left its
 length unchanged. Check the NIL resize regression on a refreshed SDK
 before depending on that behavior.
+
+The split NIL SDK checks ambiguous imports when building the host.
+[ADR 0013](adr/0013-validate-the-profile-suffix-as-text.md) records
+the suffix check that keeps profile validation consistent across SDKs.

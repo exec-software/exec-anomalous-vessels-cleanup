@@ -10,3 +10,7 @@ Run both disposable suites before moving the parent pin. A pass must
 include retained user bytes and a stale-approval refusal. Run the hosted
 profile smoke separately in Anomalous. The native profile protects its
 launch inputs, while the hosted checks own only their temporary stores.
+
+Both the I/O and text modules export `ends_with`. Keep the literal
+[profile suffix check](docs/adr/0013-validate-the-profile-suffix-as-text.md)
+qualified when updating the SDK.
