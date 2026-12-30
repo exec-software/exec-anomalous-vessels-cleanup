@@ -34,7 +34,7 @@ application manifest per directory. Omit `units` for a single project.
 
 ## Describe a source unit
 
-Save this as `framework/calc/djinn.sample-calc.nildata`. Put `v1-rc.1` in
+Save this as `framework/calc/djinn.sample-calc.nildata`. Put `v1` in
 `framework/calc/version` and include the unit's own license. Names use
 lowercase letters, digits and separating hyphens. The child version advances
 independently. A unit needs neither a copy of Djinn nor its own CMake project.
@@ -44,7 +44,7 @@ nildata 1
 object
   schema is "djinn.project.v1"
   name is "sample-calc"
-  version is "v1-rc.1"
+  version is "v1"
   build is an object
     driver is "cmake-unit"
     target is "answer"
@@ -108,9 +108,9 @@ The parent uses `cmake --install` under
 `CMAKE_INSTALL_BINDIR` is `.` so SDK tools can stay flat. The project's own
 install rules control the final layout. Use relative install destinations.
 
-The unit writes a staged directory and `sample-calc-v1-rc.1.tar.gz` under
+The unit writes a staged directory and `sample-calc-v1.tar.gz` under
 `framework/calc/.execute/djinn-void/packages/`. Each archive member starts
-with `sample-calc-v1-rc.1/`. Entries are sorted and use normalized timestamps,
+with `sample-calc-v1/`. Entries are sorted and use normalized timestamps,
 owners and file modes. Executable files keep their execute permission.
 
 ## Scope of the preflight
