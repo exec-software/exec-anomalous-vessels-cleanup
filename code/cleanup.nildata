@@ -4,7 +4,7 @@ object
   id is "org.anomalous.cleanup"
   title is "Storage Cleanup"
   by is "Execute Software"
-  version is "v1-rc.1"
+  version is "v2"
   description is "Review reclaimable storage and apply a selected cleanup."
   modules is an array
     item is an object
